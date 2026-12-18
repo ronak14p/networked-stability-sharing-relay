@@ -1,0 +1,16 @@
+{
+  "title": "Networked Stability Sharing in Coupled Games: Rank Obstructions and Sharp Gyroscopic Relay Capacities",
+  "creators": [{"name": "Patel, Ronak", "affiliation": "Avon Labs"}],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "A finite-capacity theory for skew transfers in coupled games. The manuscript gives interval bounds for positive modes under a rank constraint, sharp rate-dependent relay capacities, a trace-optimal triple pole, and local replicator dissipation. The manuscript is licensed CC BY 4.0 and the accompanying Lean and Python code is MIT licensed. The formalization table specifies the checked scope.",
+  "keywords": ["evolutionary game theory", "replicator dynamics", "gyroscopic stabilization", "rank deficiency", "Lean 4", "Lyapunov stability"],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {"relation": "references", "identifier": "10.5281/zenodo.25201110", "scheme": "doi"},
+    {"relation": "references", "identifier": "10.5281/zenodo.25205966", "scheme": "doi"},
+    {"relation": "references", "identifier": "10.5281/zenodo.25205986", "scheme": "doi"},
+    {"relation": "references", "identifier": "10.5281/zenodo.25217890", "scheme": "doi"}
+  ]
+}

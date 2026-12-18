@@ -1,0 +1,17 @@
+PASS pair identity 625
+PASS pair strictness 625
+PASS critical gain 625
+PASS pair boundary control 3
+PASS nilpotence index 125
+PASS relay Gram 125
+PASS strict capacity 375
+PASS wall controls 375
+PASS star obstruction 2000
+PASS trace controls 125
+PASS star interlacing 36
+PASS replicator dissipation 440
+PASS transfer welfare 440
+PASS wrong sign control 440
+PASS rank control 10
+PASS positive network modes 20
+PASS total 6389 in 16 groups

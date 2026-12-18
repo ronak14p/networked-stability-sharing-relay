@@ -1,0 +1,100 @@
+PASS 60/60 component: x^T Z x = 0 exactly
+PASS 60/60 component: tr M = tr S exactly
+PASS 60/60 component: alpha >= tr/n (numeric)
+PASS 60/60 component control: non-skew transfer leaks energy
+PASS 60/60 component: gauge shift
+PASS 400/400 pair: charpoly t^2+(m-a)t+delta
+PASS 400/400 pair: adj(M) M = delta I
+PASS 400/400 pair: M^T P + P M = -2(m-a) delta I
+PASS 400/400 pair: P > 0 and -L > 0 iff delta > 0
+PASS 400/400 pair: abscissa formula (numeric)
+PASS 400/400 pair: stable iff delta > 0 (numeric abscissa)
+PASS 182/182 pair control: delta<0 gives positive real root (Sturm)
+PASS 400/400 pair: h^2 - ma = (m-a)^2/4
+PASS 100/100 pair: decay rate strictly increasing on [sqrt(ma), h]
+PASS 100/100 pair: plateau (m-a)/2 beyond h
+PASS 100/100 pair: double root at |k|=h
+PASS 100/100 pair: defective at |k|=h (rank(M-lam I)=1)
+PASS 100/100 pair control: symmetric coupling has det<0, positive root
+PASS 80/80 matched: stable iff every k_i^2 > m_i a_i
+PASS 80/80 matched: equal slack split stabilizes within budget
+PASS 56/56 matched control: one underfunded channel stays unstable
+PASS 150/150 matched: isotropic sigma_min criterion
+PASS 70/70 rank: d-r roots selectable in [lam_{i+r}, lam_i] (exact Sturm/Hall)
+PASS 70/70 rank: >= d-r positive real roots (with multiplicity)
+PASS 155/155 rank: numeric root in each window
+PASS 155/155 rank: B(t) singular at the selected root
+PASS 930/930 rank: min-max sandwich lam_{i+r}-t <= f_i(t) <= lam_i-t
+PASS 30/30 rank: repeated eigenvalue has geometric multiplicity >= mult - r
+PASS 25/25 rank: sharpness, exactly d-r positive real roots
+PASS 56/56 rank: sharpness, (t-a) divides charpoly
+PASS 25/25 rank: sharpness, quotient Hurwitz (exact determinants)
+PASS 25/25 rank: sharpness, geometric multiplicity of a is d-r
+PASS 20/20 rank control: full-rank interface removes all positive modes
+PASS 300/300 star: charpoly (t+m)(t-a)(t-b)+X(t-b)+Y(t-a)
+PASS 300/300 star: root in [min(a,b), max(a,b)] (Sturm)
+PASS 300/300 star: Hurwitz fails
+PASS 356/356 star: surviving mode has donor coordinate (t not a receiver rate)
+PASS 82/82 star: positive linear coeff forces negative constant
+PASS 60/60 star K_{1,k}: >= k-1 positive real modes (Sturm, multiplicity)
+PASS 20/20 star: a=b leaves eigenvalue a
+PASS 1477/1477 cubic: Hurwitz criterion vs numeric roots
+PASS 1500/1500 cubic: substitution identity 8x^3+8dx^2+2(d^2+q)x+dq-c
+PASS 200/200 cubic: stable factorization satisfies Hurwitz
+PASS 40/40 relay: charpoly coefficients (polynomial identity, 25 nodes)
+PASS 400/400 relay: inverse formula X = F + (m'q-c)/(m+b)
+PASS 400/400 relay: inverse formula Y = G + (b'q+c)/(m+b)
+PASS 400/400 relay: shifted charpoly = chi(t - r)
+PASS 232/232 relay: claimed-infeasible installation has no feasible grid design
+PASS 1200/1200 relay control: a gain exactly on its wall misses rate r
+PASS 400/400 relay control: w = 0 is never stable
+PASS 800/800 relay control: m <= a+b never stable
+PASS 400/400 relay: (m+b)F' = 2(m-r)(d-3r) (exact central difference)
+PASS 400/400 relay: (m+b)G' = 2(b+r)(d-3r) (exact central difference)
+PASS 400/400 relay: F, G strictly increasing on [0,s]
+PASS 400/400 relay: F+G symmetric closed form
+PASS 400/400 relay: wall gains give (t+r)^2 (t+r+d-3r)
+PASS 168/168 relay: construction feasible and within caps
+PASS 168/168 relay: construction attains alpha < -r (numeric)
+PASS 98/98 relay: every feasible design is above both walls
+PASS 40/40 relay: no sampled design beats r_* (numeric)
+PASS 40/40 relay: r_* attained at the walls
+PASS 1/1 example: (5,1,1) gains (9,1) -> t^3+3t^2+t+1 stable
+PASS 1/1 example: (5,1,1) gains (8,1) unstable
+PASS 1/1 example: (5,1,1) walls (25/3, 2/3)
+PASS 1/1 example: (6,1,2) walls (27/2,5/2), swapped (108/7,4/7)
+PASS 1/1 example: limits (14,3) only first orientation
+PASS 1/1 example: limits (16,1) only second orientation
+PASS 1/1 example: (5,1,1) trace optimum (32/3, 4/3)
+PASS 1/1 example: no direct allocation for (5,1,1)
+PASS 120/120 relay*: A - C = a + s
+PASS 120/120 relay*: X*=F(s), Y*=G(s)
+PASS 120/120 relay*: charpoly (t+s)^3
+PASS 120/120 relay*: Hurwitz margin dq - c = 8 s^3
+PASS 120/120 relay*: N^3 = 0 exactly in Q(sqrt X*, sqrt Y*)
+PASS 120/120 relay*: (N^2)_13 = k w != 0
+PASS 120/120 relay*: Q = s^5 I + s N2'N2 + s^3 |sI-N|^2 + s |sN-N2|^2 (exact)
+PASS 120/120 relay*: lambda_min(P) >= s^4
+PASS 120/120 relay*: lambda_min(Q) >= s^5
+PASS 120/120 relay*: transient factor grows (no fixed prefactor at rate s)
+PASS 240/240 relay* control: undercutting a gain gives alpha > -s
+PASS 120/120 relay*: trace-limit family has q'=omega, c'=0 and X>=X*,Y>=Y*
+PASS 30/30 cover: triple coefficients Hurwitz
+PASS 30/30 cover: direct sum stable
+PASS 30/30 cover: spectrum of direct sum is union (degree)
+PASS 300/300 replicator: payoffs are (S x, -S x)
+PASS 300/300 replicator: pdot = 2p(1-p)f and xdot = (1-x^2) f
+PASS 300/300 replicator: mean payoff = x f
+PASS 100/100 replicator: aggregate x.f = x.Sx pointwise
+PASS 100/100 replicator control: wrong-sign transfer breaks balance
+PASS 49/49 game: Vdot = -4R + 36x^4 - 72x^3y + 72xy^3 - 28y^4
+PASS 49/49 game: 72R^2 - quartic is the stated SOS
+PASS 49/49 game: V = pair certificate (delta=1)
+PASS 2820/2820 game: Vdot <= -2R on R <= 1/36 (exact)
+PASS 2820/2820 game: R <= V <= 20R
+PASS 1/1 game: lambda_max(P) <= 20
+PASS 40/40 game: RK4 trajectory obeys V(t) <= V(0)e^{-t/10}
+PASS 1200/1200 game: general bound Vdot <= -lmin(Q)|x|^2 + 2|P||M||x|^4
+PASS 60/60 game control: symmetric coupling linearization unstable
+TOTAL 26536/26536 checks passed in 98 groups
+ALL PASS

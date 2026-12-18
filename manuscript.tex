@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Networked Stability Sharing in Coupled Games: Rank Obstructions and Sharp Gyroscopic Relay Capacities},pdfauthor={Ronak Patel}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\title{\LARGE Networked Stability Sharing in Coupled Games\\[3pt]
+\Large Rank Obstructions and Sharp Gyroscopic Relay Capacities}
+\author{Ronak Patel\\\small Avon Labs}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one dissipative game stabilize two expanding games with a balanced transfer on each of two links? The answer depends on which game occupies the middle vertex. A central donor leaves a positive real eigenvalue between the two receiver growth rates, even if these rates differ. An endpoint donor attains the trace bound whenever aggregate surplus is positive. We determine the exact two-edge capacity region for every strict decay target, construct a triple-pole optimum and give its quadratic Lyapunov matrix. In higher dimensions a rank-$r$ donor interface leaves at least $d-r$ positive real modes among $d$ receiver coordinates. Ordered receiver eigenvalues localize these modes separately. A two-strategy replicator realization preserves aggregate payoff pointwise and has an explicit local dissipation estimate. Lean checks the algebraic synthesis, the cubic criterion, a variational crossing theorem and the concrete nonlinear dissipation estimate. We identify the analytical steps needed to pass from these certificates to dynamics.
+\end{abstract}
+
+\section{Who should intermediate a transfer?}
+Consider three populations with one tangent coordinate each. Without control,
+their linearized growth rates are $-m,a,b$, where $m,a,b>0$. An edge carries
+equal and opposite cross-effects. The two allocations of interest are
+\[
+ \underbrace{(+a)\ \longleftrightarrow\ (-m)\ \longleftrightarrow\ (+b)}_{\text{direct donor links}}
+ \qquad
+ \underbrace{(-m)\ \longleftrightarrow\ (+a)\ \longleftrightarrow\ (+b)}_{\text{receiver relay}} .
+\]
+Both have two links and the same underlying tree. Suppose $m=5$ and $a=b=1$.
+No direct allocation works. On the relay, squared gains $(9,1)$ give
+$t^3+3t^2+t+1$, a stable polynomial. Changing the first squared gain to
+$8$ destroys stability. If each edge has a separate upper limit, one must
+choose the two gains jointly. For a strict decay target $r\ge 0$, the exact
+test requires the trace condition $3r<m-a-b$ and one strict inequality per edge.
+
+\paragraph{Context.}
+Evolutionary games and population adjustment are treated in
+\cite{HS,Sandholm}. Riemannian dynamics allow the metric to depend on the
+population state \cite{MS}. The mixing-surplus series studies single-population
+control \cite{P1}, unrestricted aggregate sharing \cite{P2}, constrained
+strategy graphs \cite{P3} and discrete updates \cite{P4}. Here the vertices represent independently centered populations. Each
+edge transfer vanishes at the common origin, so preserving that equilibrium
+requires no circulation constraint on the edge gains.
+
+Negative-trace stabilization by rotation has a substantial control literature
+\cite{CDI}. Optimal skew perturbations and the distinction between asymptotic
+rate and transient prefactor also appear in nonreversible diffusion
+\cite{LNP}. We use classical inertia, interlacing and polynomial stability
+tools \cite{HJ,Routh,Hurwitz}. Our focus is the exact cost of a prescribed
+sparse interface, including which endpoint controls the cost and how the
+cost changes as one approaches the trace limit. The two-coordinate calculation
+serves as a benchmark.
+
+\section{Balance, gauges and components}
+Work in orthonormal tangent coordinates at an interior equilibrium. For a
+fixed positive definite metric $H$, the change $x=H^{1/2}\xi$ sends
+$H$-skew maps to Euclidean skew maps. We assume this change is blockwise
+and the uncontrolled linearization is self-adjoint in that metric. The
+resulting system is
+\[
+ \dot x=Mx,\qquad M=S+Z,\quad S=\diag(S_i),\quad S_i=S_i^\top,\quad
+ Z_{ij}=-Z_{ji}^\top .
+\]
+The off-diagonal blocks of $Z$ vanish outside the allowed undirected graph.
+Set $g_i=-\tr S_i$ and $\alpha(M)=\max\{\Re z:z\in\spec M\}$.
+Hurwitz stability means $\alpha(M)<0$. A strict rate $r\ge0$ means
+$\alpha(M)<-r$. Capacities are measured in these fixed coordinates.
+
+\begin{prop}[Component law]\label{balance}
+The transfer contributes zero to $d\|x\|^2/(2\,dt)$. On every nonempty
+component $C$ of dimension $n_C$,
+\[
+ \tr M_C=-\sum_{i\in C}g_i,\qquad
+ \alpha(M_C)\ge -\frac{\sum_{i\in C}g_i}{n_C}.
+\]
+Thus stability requires positive surplus in every component. Independent
+orthogonal changes of basis preserve these statements and block singular
+values. A common payoff shift in a population preserves its replicator
+field and adds the shift to its mean payoff.
+\end{prop}
+\begin{proof}
+Transposition negates the scalar $x^\top Zx$. Every principal skew block
+has zero diagonal, and the component subspace is invariant. Average the
+real parts of the characteristic roots with multiplicity. Orthogonal
+conjugacy preserves the quadratic identity and spectrum, and an edge
+transforms as $U_i^\top Z_{ij}U_j$. For a probability vector $p$,
+$p^\top(f+c\mathbf1)=p^\top f+c$, so the excess payoffs are unchanged.
+Aggregate welfare survives a gauge change exactly when the added means sum
+to zero. Energy cancellation alone imposes no normalization of payoff levels.
+\end{proof}
+
+\section{One link and matched channels}
+\begin{thm}[Threshold and saturation]\label{pair}
+Let $m>a>0$ and $M=\left(\begin{smallmatrix}-m&k\\-k&a\end{smallmatrix}\right)$.
+Write $\delta=k^2-ma$, $h=(m+a)/2$. Then
+\[
+ \alpha(M)=(a-m)/2+\sqrt{\max(0,h^2-k^2)} .
+\]
+Stability is equivalent to $\delta>0$. For $\delta<0$ a positive real
+root exists, and at equality the leading root is zero. As $|k|$ increases
+from $\sqrt{ma}$ to $h$, the decay rate $-\alpha(M)$ increases strictly
+from zero to $(m-a)/2$ and remains constant for $|k|\ge h$. For every stable gain one may take
+\[
+ P=\delta I+\operatorname{adj}(M)^\top\operatorname{adj}(M),\qquad
+ M^\top P+PM=-2(m-a)\delta I.
+\]
+\end{thm}
+\begin{proof}
+The characteristic polynomial is $t^2+(m-a)t+\delta$.
+Completing the square gives the formula, and $h^2-ma=(m-a)^2/4$.
+The square root is strictly increasing on the nonnegative axis. At $|k|=h$
+the double root has a one-dimensional eigenspace since $M$ is nonscalar.
+For the Lyapunov certificate \cite{Lyap}, $\operatorname{adj}(M)M=\delta I$ and
+$M+\operatorname{adj}(M)=(\tr M)I$. These identities yield the displayed
+symmetric part. The first summand of $P$ is positive definite.
+\end{proof}
+
+\begin{cor}[Matched capacity]\label{matched}
+For independent matched pairs $(m_i,a_i)$ with $m_i>a_i>0$ and diagonal
+coupling $K=\diag(k_i)$, stability requires and suffices that
+$k_i^2>m_i a_i$ for every $i$. With a nonempty set of pairs and freely
+allocable squared Frobenius budget $B$, feasibility is equivalent to
+$B>\sum_i m_i a_i$. For isotropic blocks $-mI_d,aI_d$, $m>a>0$, arbitrary
+square $K$ works exactly when $\sigma_{\min}(K)>\sqrt{ma}$.
+\end{cor}
+\begin{proof}
+Permute to pairs and sum the certificates. Divide any positive total slack
+equally among the squared gains. In the isotropic case take a singular
+value decomposition and apply the two corresponding orthogonal basis
+changes. For a fixed allocation, a large total alone cannot repair one
+underfunded channel.
+\end{proof}
+
+\section{Why direct sharing fails}
+\begin{thm}[Rank and localization]\label{rank}
+Let $A$ and $D$ be real symmetric positive definite, of sizes $p$ and $d$.
+Let $K\in\R^{p\times d}$ have rank $r<d$. Order the eigenvalues of $D$ as
+$\lambda_1\ge\cdots\ge\lambda_d>0$. For
+\[
+ M=\begin{pmatrix}-A&K\\-K^\top&D\end{pmatrix}
+\]
+one can select $d-r$ real eigenvalues $t_i$ with
+$\lambda_{i+r}\le t_i\le\lambda_i$ for $1\le i\le d-r$.
+Repeated selections at a common value are supported by its geometric
+multiplicity. The count is sharp.
+\end{thm}
+\begin{proof}
+For $t>0$, the first block equation determines
+$x=(A+tI)^{-1}Ky$. The second becomes $B(t)y=0$, with
+\[
+ B(t)=D-tI-K^\top(A+tI)^{-1}K.
+\]
+Projection onto $y$ is a linear isomorphism of the two null spaces.
+The subtracted term is positive semidefinite of rank $r$. Let $f_i(t)$
+be the $i$th largest eigenvalue of $B(t)$. Continuity follows from the
+operator-norm eigenvalue bound for symmetric matrices \cite{HJ}.
+The min--max principle gives $f_i(t)\le\lambda_i-t$. Intersect the first
+$i+r$ eigendirections of $D$ with $\ker K$. The intersection has dimension
+at least $i$ and its Rayleigh quotients for $B(t)$ are at least
+$\lambda_{i+r}-t$. Thus $f_i$ crosses or touches zero in the claimed interval.
+No monotonicity of $f_i$ is needed. If several indices select the same
+$t$, their ordered slots are simultaneously zero, so the nullity is at
+least their number. For sharpness take $A=mI_p$, $D=aI_d$, $m>a>0$,
+and $r$ matched singular values above $\sqrt{ma}$, the others zero.
+The unmatched receivers supply exactly $d-r$ positive eigenvalues.
+\end{proof}
+
+\paragraph{A variational proof for one surviving mode.}
+The following argument avoids ordered spectral branches and is useful for
+formal verification. On $[\lambda_d,\lambda_1]$ maximize $t$ subject to
+$\|v\|=1$ and $v^\top B(t)v\ge0$. Compactness gives a maximum because a
+unit kernel vector of $K$ is feasible at the left endpoint. At the right
+endpoint $B\preceq0$. If a direction had strictly positive value at the
+maximum, continuity along that direction would give a later feasible point.
+Thus $B\preceq0$ there and the maximizing vector attains zero. Expanding
+$(y+sv)^\top B(y+sv)\le0$ for all real $s$ forces $v^\top By=0$ for every
+$y$. This argument works for general continuous symmetric penalties with
+the same endpoint conditions. For a globally continuous parameter in the
+formal statement one can replace $t$ inside the resolvent by
+$\max(t,\lambda_d)$.
+
+\begin{cor}[Donor-centered star]\label{star}
+One scalar donor and $k\ge2$ scalar receivers with no mutual links leave
+at least $k-1$ positive real modes, for every choice of gains. For two
+receivers the characteristic polynomial has a root between $a$ and $b$
+and fails the cubic Hurwitz inequalities.
+\end{cor}
+\begin{proof}
+The interface has rank at most one. For squared gains $X,Y$ the cubic is
+\[
+ (t+m)(t-a)(t-b)+X(t-b)+Y(t-a).
+\]
+At $a,b$ its values are $X(a-b),Y(b-a)$. For a separate coefficient
+argument assume $m>a+b$ since otherwise trace already precludes stability.
+If $a\le b$ and the linear coefficient is positive, then
+$bX+aY\ge a(X+Y)>a[m(a+b)-ab]=mab+a^2(m-b)$.
+The constant coefficient is negative. Exchange the two receiver labels
+for $b<a$. For distinct rates with every gain nonzero, no coordinate
+eigenvector of $D$ lies in $\ker K$. The surviving modes therefore have
+a nonzero donor coordinate.
+\end{proof}
+
+\section{Relay synthesis under two independent limits}
+Put the donor at the endpoint. For squared gains $X=k^2$, $Y=w^2$ write
+\[
+ M=\begin{pmatrix}-m&k&0\\-k&a&w\\0&-w&b\end{pmatrix},\qquad
+ \chi(t)=(t+m)((t-a)(t-b)+Y)+X(t-b).
+\]
+Let $d=m-a-b$ and $s=d/3$. In $\chi(t)=t^3+dt^2+qt+c$ we have
+\[
+ q=X+Y+ab-m(a+b),\qquad c=mab+mY-bX .
+\]
+The cubic Hurwitz criterion is $d,q,c>0$ and $c<dq$
+\cite{Routh,Hurwitz}. To see necessity, a stable real cubic factors as
+$(t+u)(t^2+vt+z)$ with $u,v,z>0$, which gives the inequalities by
+multiplication. For sufficiency a nonnegative real root is impossible.
+At a nonreal root $x+iy$, the imaginary equation gives
+$y^2=3x^2+2dx+q$. Substitution in the real equation gives
+$8x^3+8dx^2+2(d^2+q)x+dq-c=0$, impossible for $x\ge0$.
+
+\begin{thm}[Exact capacity region]\label{capacity}
+Let $\bar X,\bar Y$ be upper bounds on the squared gains. A strict rate
+$r\ge0$ is feasible exactly when
+\[
+ 3r<d,\qquad \bar X>F(r),\qquad \bar Y>G(r),
+\]
+where
+\[
+ F(r)=\frac{(m-r)^2(a+b+2r)}{m+b},\qquad
+ G(r)=\frac{(b+r)^2(m-a-2r)}{m+b}.
+\]
+In particular every $m>a+b$ admits a stabilizing relay with finite gains.
+\end{thm}
+\begin{proof}
+First set $r=0$. Solving the affine coefficient equations gives
+\begin{equation}\label{inverse}
+ X=F(0)+\frac{mq-c}{m+b},\qquad
+ Y=G(0)+\frac{bq+c}{m+b}.
+\end{equation}
+For stability $0<c<dq<mq$, giving both strict lower bounds. Conversely
+take $e=\min(\bar X-F(0),\bar Y-G(0))>0$ and set $q=e$, $c=de/2$.
+The two increments in \eqref{inverse} are positive and sum to $e$.
+Both capacities are respected, and the positive square roots realize
+the prescribed polynomial. For general $r$ apply the same construction to
+$M+rI$, with parameters $(m-r,a+r,b+r)$. Negative trace requires $3r<d$,
+which ensures the shifted donor magnitude is positive. The denominator
+remains $m+b$, giving the stated functions.
+\end{proof}
+
+\paragraph{Best rate for a fixed installation.}
+When $d>0$, $F$ and $G$ are strictly increasing on $[0,s]$. In fact
+\[
+ (m+b)F'(r)=2(m-r)(d-3r),\qquad
+ (m+b)G'(r)=2(b+r)(d-3r).
+\]
+For an installation admitting strict stability, let $r_*$ be the largest
+$r\in[0,s]$ with $F(r)\le\bar X$ and $G(r)\le\bar Y$.
+Continuity gives existence and $r_*>0$. The pair $(F(r_*),G(r_*))$
+sets both lower coefficients of the shifted cubic to zero. Hence
+\[
+ \chi(t)=(t+r_*)^2(t+r_*+d-3r_*).
+\]
+Its abscissa is $-r_*$. Any strictly better rate contradicts
+Theorem~\ref{capacity} by continuity or violates trace. In particular, a
+capacity exactly at a wall can attain the corresponding spectral rate,
+although it cannot strictly exceed it.
+
+\paragraph{Which receiver should be last?}
+The sum $F(r)+G(r)=(m-r)(a+b+2r)-(a+r)(b+r)$ is symmetric in $a,b$.
+It is the infimum of the total squared gain for a strict target, by
+\eqref{inverse} in shifted coordinates. Putting the faster receiver last
+increases the denominator of $F$ and decreases the required donor-link
+capacity. The second link absorbs precisely the difference.
+For $(m,a,b)=(6,1,2)$ the zero-rate walls are $(27/2,5/2)$.
+After exchange they are $(108/7,4/7)$. Limits $(14,3)$ permit only
+the first orientation, and $(16,1)$ only the second.
+
+\begin{thm}[Trace-optimal relay and Lyapunov matrix]\label{relay}
+Suppose $s=(m-a-b)/3>0$. Put $A=m-s$, $C=b+s$, so $A-C=a+s$.
+The componentwise smallest squared gains attaining $\alpha(M)=-s$ are
+\[
+ X_*=\frac{A^3}{A+C},\qquad Y_*=\frac{C^3}{A+C}.
+\]
+For these gains let $N=M+sI$. Then $N^3=0$ and a strict Lyapunov matrix is
+\[
+ P=s^4I+s^2N^\top N+(N^2)^\top N^2 .
+\]
+\end{thm}
+\begin{proof}
+Substitution gives $X_*=F(s)$ and $Y_*=G(s)$. Every design attaining the
+trace limit meets all smaller strict targets, hence both lower bounds by
+continuity. For a direct check the shifted matrix has diagonal
+$(-A,A-C,C)$, and
+\begin{align*}
+ \det(tI-N)&=t^3+Lt+H,\\
+ L&=X_*+Y_*-A^2+AC-C^2,\\
+ H&=AY_*-CX_*+AC(A-C).
+\end{align*}
+Both $L,H$ vanish. Cayley--Hamilton yields nilpotence, and
+$(N^2)_{13}=kw\ne0$. The original cubic has coefficients
+$3s,3s^2,s^3$ below its leading term, with Hurwitz margin $8s^3$.
+For $u=Nv$ and $z=N^2v$, along $\dot v=Mv$ we have
+$\dot v=u-sv$, $\dot u=z-su$, $\dot z=-sz$. Completing squares gives
+\[
+ -\frac{d}{dt}(v^\top Pv)
+ =s^5\|v\|^2+s\|z\|^2+s^3\|sv-u\|^2+s\|su-z\|^2 .
+\]
+The first term is strictly positive off the origin, as is the first term
+of $v^\top Pv$. This proves both matrix inequalities.
+\end{proof}
+
+The triple pole is defective. Indeed
+$e^{Mt}=e^{-st}(I+tN+t^2N^2/2)$, so an estimate with a fixed prefactor at
+exponent $s$ fails. The spectral optimum need not minimize transients.
+For $(5,1,1)$ the optimal squared gains are $(32/3,4/3)$, while the
+strict stability walls are $(25/3,2/3)$. This separates the opening
+example from the trace optimum.
+
+\begin{cor}[Cover by disjoint relays]\label{cover}
+Suppose each vertex has one scalar coordinate and the vertices can be
+partitioned into stable singletons, pairs and triples. Each pair forms
+an allowed edge whose capacity permits a stable gain by Theorem~\ref{pair}.
+Each triple admits a two-edge path in the allowed graph with the donor at
+one end and capacities satisfying Theorem~\ref{capacity} at zero rate. Then the network admits a
+stable balanced transfer respecting the capacities.
+\end{cor}
+\begin{proof}
+Turn off every edge outside these groups. The spectrum of the direct sum
+is the union of the group spectra. Equivalently, sum the strict local
+quadratic certificates. For any stable block $B$ one can use
+$\int_0^\infty e^{B^\top t}e^{Bt}\,dt$, which converges by exponential
+decay and gives symmetric derivative $-I$ by integration. At least one
+group has nonzero state whenever the full state is nonzero.
+\end{proof}
+
+\section{A nonlinear population realization}
+In population $i$ let $p_i$ be the first-strategy frequency,
+$x_i=2p_i-1$ and let the two payoffs be $(f_i,-f_i)$, where
+$f=Sx+Zx$ with diagonal $S$. The own-game term $S_{ii}x_i$ comes from
+the symmetric payoff matrix
+$S_{ii}\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
+For $S_{ii}>0$ this is a coordination game with an unstable mixed equilibrium.
+For $S_{ii}<0$ it is an anti-coordination game. The two-strategy replicator
+equation becomes
+\[
+ \dot p_i=2p_i(1-p_i)f_i,\qquad
+ \dot x_i=(1-x_i^2)f_i.
+\]
+These equations preserve the cube. The aggregate of equally weighted
+population means is $x^\top f=x^\top Sx$ at every state. Each transfer
+is implemented as a pair of opposite action payments, with expected
+receipt $x_i(Zx)_i$. This is exact aggregate balance at fixed play.
+The controlled and uncontrolled trajectories can visit different states.
+
+\begin{prop}[Local dissipation]\label{game}
+For any stable design above, write $M^\top P+PM=-Q$ with $P,Q\succ0$.
+Then $V=x^\top Px$ satisfies
+\[
+ \dot V\le-\lambda_{\min}(Q)\|x\|^2+
+ 2\|P\|_2\|M\|_2\|x\|^4.
+\]
+For the pair $(m,a,k)=(3,1,2)$ one has
+$V=6x^2-16xy+14y^2$ and $\dot V\le-2(x^2+y^2)$ throughout
+$x^2+y^2\le1/36$. The mixed equilibrium is locally exponentially stable.
+\end{prop}
+\begin{proof}
+Bound the extra term $-2x^\top P\diag(x_i^2)Mx$ by the operator norm.
+For the example put $R=x^2+y^2$. Direct expansion gives
+\[
+ \dot V=-4R+36x^4-72x^3y+72xy^3-28y^4 .
+\]
+The quartic part is at most $72R^2$, since the difference is
+$36(x^2+xy)^2+36(y^2-xy)^2+72x^2y^2+64y^4$.
+For $R\le1/36$ this proves the claim. Theorem~\ref{pair} gives $V\ge R$
+and $V\le20R$ by the trace of $P$. Thus $V\le1/36$ is invariant and
+$V(t)\le V(0)e^{-t/10}$ there. The general bound likewise gives strict
+quadratic decay on a sufficiently small sublevel set.
+\end{proof}
+
+\section{Scope and limitations}
+The rank obstruction uses symmetric sign-definite diagonal blocks and
+no within-side skew terms. A receiver relay violates that hypothesis.
+Component surplus is only necessary on general graphs. The cover result
+is sufficient and gives no decision procedure for all trees. The matched
+anisotropic formula presupposes aligned channels. A general rectangular
+interface need not split into those pairs. Capacities refer to static gain
+magnitudes in fixed coordinates, with no constraint on switching, latency
+or robustness modeled. In particular, the repeated poles call for care
+when parameters are uncertain. The nonlinear result concerns a local
+interior equilibrium under continuous time. Boundary faces remain invariant.
+For other Hessian metrics the linear analysis applies when the stated
+self-adjoint normalization is available. Exact nonlinear payoff balance
+requires its own implementation.
+
+\section{Formalization and reproducibility}
+The companion Lean 4.33.1 library uses Mathlib. All names in the table are
+in namespace \texttt{Sharing}. The proofs use real coordinates for complex
+roots, squared gains for capacity, and bilinear evaluations for quadratic
+forms. The table distinguishes checked declarations from the mathematical
+steps used to interpret them. No numerical root finder enters the proofs.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{.34\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Lean declarations & Scope of the check\\
+\midrule
+\ref{balance} & \texttt{budget}, \texttt{componentTrace}, \texttt{negativeTrace}, \texttt{pooling}, \texttt{gauge}
+& Skew cancellation, principal sums, complex trace sign and binary gauge. Graph restriction, averaging and basis changes are in the text.\\
+\ref{pair} & \texttt{abscissa}, \texttt{pairHurwitz}, \texttt{badRoot}, \texttt{plateau}, \texttt{improvement}, \texttt{pairCertificate}
+& Real and imaginary polynomial equations, extremal root and quadratic certificate. Determinant identification and defect are by hand.\\
+\ref{matched} & \texttt{matched}, \texttt{pairCertificate}
+& Summed necessary bound and individual certificates. Allocation and singular value reduction are in the text.\\
+\ref{rank} & \texttt{schurCrossing}, \texttt{deficient}, \texttt{network}, \texttt{liftSchur}, \texttt{branchCount}
+& One positive eigenpair from the rank bound in diagonal coordinates. Indexed crossings assume continuity and sandwich bounds. Min--max, multiplicity and sharpness are proved in the text.\\
+\ref{star} & \texttt{star}, \texttt{starRoot}, \texttt{starNetwork}
+& Cubic contradiction, interval root and one eigenpair for every star. The text expands the $3\times3$ determinant by hand. Lean takes the star cubic as input. The full count uses the rank argument.\\
+\ref{capacity} & \texttt{cubicCriterion}, \texttt{floors}, \texttt{approach}, \texttt{capacity}, \texttt{rateCapacity}, \texttt{wallGrowth}, \texttt{secondGrowth}
+& Cubic equivalence, feasible gains and shifted coefficient criterion and polynomial monotonicity. Lean takes $\chi$ as input. Its $3\times3$ determinant expansion, the matrix shift and boundary optimization are in the text.\\
+\ref{relay} & \texttt{synthesis}, \texttt{routh}, \texttt{nilpotent}, \texttt{gramCertificate}
+& Triple pole, strict inequalities, direct nilpotence and Gram evaluations. Matrix exponential and minimality are in the text.\\
+\ref{cover} & \texttt{cover}
+& Finite sum of strict certificate values. Graph partition and integral construction are in the text.\\
+\ref{game} & \texttt{game}, \texttt{welfare}, \texttt{budget}, \texttt{nonlinear}
+& Binary identities, cancellation and concrete derivative inequality. General norm estimate and ODE consequences are in the text.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The root module prints the axiom dependencies of all 48 theorems.
+The companion script \texttt{verify\_primary.py} uses rational arithmetic
+for 6,389 checks in 16 groups. In relay tests, coordinates
+$(v_1,kv_2,kwv_3)$ remove square roots and change the Euclidean metric to
+$\diag(1,1/X,1/(XY))$. Leading principal minors check the transformed
+Gram matrix and its loss. Controls include zero relay gain, trace equality,
+one edge on its wall and a sign error in the payoff transfer.
+A rational rotation of two identical donors tests twenty surviving eigenpairs with distinct receiver rates and no zero coupling column. The independent script \texttt{verify\_independent.py} reports 26,536 checks in 98 groups (\texttt{independent.log}).
+These finite tests complement the universal arguments.
+
+\begin{thebibliography}{99}
+\bibitem{HS} J. Hofbauer and K. Sigmund.
+\emph{Evolutionary Games and Population Dynamics}. Cambridge University Press, 1998.
+\bibitem{Sandholm} W. H. Sandholm.
+\emph{Population Games and Evolutionary Dynamics}. MIT Press, 2010.
+\bibitem{MS} P. Mertikopoulos and W. H. Sandholm.
+Riemannian game dynamics. \emph{Journal of Economic Theory} 177 (2018), 315--364.
+\doi{10.1016/j.jet.2018.06.002}.
+\bibitem{CDI} H. Crauel, T. Damm and A. Ilchmann.
+Stabilization of linear systems by rotation.
+\emph{Journal of Differential Equations} 234 (2007), 412--438.
+\doi{10.1016/j.jde.2006.12.005}.
+\bibitem{LNP} T. Leli\`evre, F. Nier and G. A. Pavliotis.
+Optimal non-reversible linear drift for the convergence to equilibrium of a diffusion.
+\emph{Journal of Statistical Physics} 152 (2013), 237--274.
+\doi{10.1007/s10955-013-0769-x}.
+\bibitem{HJ} R. A. Horn and C. R. Johnson.
+\emph{Matrix Analysis}, 2nd ed. Cambridge University Press, 2013.
+\bibitem{Routh} E. J. Routh.
+\emph{A Treatise on the Stability of a Given State of Motion, Particularly Steady Motion}.
+Macmillan, 1877.
+\bibitem{Hurwitz} A. Hurwitz.
+Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt.
+\emph{Mathematische Annalen} 46 (1895), 273--284.
+\bibitem{Lyap} A. M. Lyapunov.
+The general problem of the stability of motion.
+\emph{International Journal of Control} 55 (1992), 531--534
+(introduction to the centenary translation). \doi{10.1080/00207179208934253}.
+\bibitem{P1} R. Patel. Mixing surplus and gyroscopic stabilization:
+exact thresholds for budget-balanced evolutionary control. Zenodo, 2026.
+\doi{10.5281/zenodo.25201110}.
+\bibitem{P2} R. Patel. Hessian-Riemannian mixing surplus and inter-population
+gyroscopic arbitrage: exact thresholds for budget-balanced multi-agent learning.
+Zenodo, 2026. \doi{10.5281/zenodo.25205966}.
+\bibitem{P3} R. Patel. Parity obstructions, Floquet synthesis, and higher-order
+Laplacian stabilization in budget-balanced evolutionary networks.
+Zenodo, 2026. \doi{10.5281/zenodo.25205986}.
+\bibitem{P4} R. Patel. Discrete-time mixing surplus and gyroscopic dissipation:
+curvature walls, parity dichotomies, and global stabilization in multi-agent
+Hessian-Riemannian learning. Zenodo, 2026. \doi{10.5281/zenodo.25217890}.
+\end{thebibliography}
+\end{document}
